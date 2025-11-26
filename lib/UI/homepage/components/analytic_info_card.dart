@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kitchen_track/constants/constants.dart';
-import 'package:kitchen_track/data_models/analytic_info_model.dart';
+import 'package:kitchen_track/models/analytic_info_model.dart';
 
 class AnalyticInfoCard extends StatelessWidget {
   const AnalyticInfoCard({super.key, this.onPressed, required this.info});
@@ -12,6 +12,9 @@ class AnalyticInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(12),
+      ),
       elevation: 5,
       child: InkWell(
         onTap: onPressed,

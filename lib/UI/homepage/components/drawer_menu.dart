@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:kitchen_track/UI/homepage/components/drawer_list_tile.dart';
+import 'package:kitchen_track/constants/constants.dart';
+import 'package:provider/provider.dart';
+
+class DrawerMenu extends StatelessWidget {
+  const DrawerMenu({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      backgroundColor: Colors.white,
+      child: ListView(
+        children: [
+          Container(
+            padding: EdgeInsets.all(appPadding),
+            child: Text(
+              'ImmuniCare',
+              style: TextStyle(
+                color: primaryColor,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          DrawerListTile(
+            title: 'Dashboard',
+            svgSrc: 'assets/icons/Dashboard.svg',
+            tap: () {
+              // if ((value.role == 'health_worker') ||
+              //     (value.role == 'super_admin')) {
+              //   Navigator.pushReplacement(
+              //     context,
+              //     MaterialPageRoute(
+              //       builder: (_) => const DashBoardScreen(),
+              //     ),
+              //   );
+              // } else {
+              //   Navigator.pushReplacement(
+              //     context,
+              //     MaterialPageRoute(
+              //       builder: (_) => const ParentDashboard(),
+              //     ),
+              //   );
+              // }
+            },
+          ),
+          // if (value.role == 'health_worker')
+          //   DrawerListTile(
+          //     title: 'Vaccination Records',
+          //     svgSrc: 'assets/icons/syringe.svg',
+          //     tap: () => Navigator.pushNamed(context, '/records'),
+          //   ),
+          DrawerListTile(
+            title: 'Educational Resources',
+            svgSrc: 'assets/icons/BlogPost.svg',
+            tap: () =>
+                Navigator.of(context).pushNamed('/educational_resources'),
+          ),
+          // if (value.role == 'super_admin')
+          //   DrawerListTile(
+          //     title: 'GIS Data',
+          //     svgSrc: 'assets/icons/maps.svg',
+          //     tap:
+          //         () =>
+          //             Navigator.of(context).pushNamed('/gis_data_overview'),
+          //   ),
+          // if (value.role == 'super_admin')
+          //   DrawerListTile(
+          //     title: 'User management',
+          //     svgSrc: 'assets/icons/Subscribers.svg',
+          //     tap:
+          //         () => Navigator.of(context).pushNamed('/user_management'),
+          //   ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: appPadding * 2),
+            child: Divider(color: grey, thickness: 0.2),
+          ),
+          DrawerListTile(
+            title: 'Profile',
+            svgSrc: 'assets/icons/person.svg',
+            tap: () => Navigator.of(context).pushNamed('/profile'),
+          ),
+          DrawerListTile(
+            title: 'Logout',
+            svgSrc: 'assets/icons/Logout.svg',
+            tap: () {
+              // value.signOut();
+              // Navigator.pushReplacementNamed(context, '/login');
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}

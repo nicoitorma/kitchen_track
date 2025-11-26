@@ -7,6 +7,9 @@ class WeeklyUsageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(12),
+      ),
       elevation: 5,
       child: Padding(
         padding: const EdgeInsets.all(20),
