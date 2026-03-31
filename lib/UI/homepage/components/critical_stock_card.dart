@@ -2,17 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class CriticalStockCard extends StatelessWidget {
-  const CriticalStockCard({super.key});
+  final int? count;
+  final VoidCallback? onTap;
+
+  const CriticalStockCard({super.key, this.count, this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    // Hide the banner entirely when there are no low-stock items
+    if (count != null && count == 0) return const SizedBox.shrink();
+
     return Material(
-      elevation: 5,
+      elevation: 3,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
-        onTap: () => ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Todo: Critical Stock'))),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(12),
           child: Container(
@@ -23,16 +28,15 @@ class CriticalStockCard extends StatelessWidget {
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(16),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   Icon(
                     Icons.warning_amber_rounded,
-                    color: Colors.red,
-                    size: 40,
+                    color: Colors.red.shade700,
+                    size: 36,
                   ),
-                  Gap(20),
+                  const Gap(16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,22 +44,29 @@ class CriticalStockCard extends StatelessWidget {
                         Text(
                           'CRITICAL STOCK LEVEL',
                           style: TextStyle(
-                            fontSize: 18,
-                            overflow: TextOverflow.visible,
+                            fontSize: 15,
                             fontWeight: FontWeight.bold,
                             color: Colors.red[900],
                           ),
                         ),
+                        const SizedBox(height: 2),
                         Text(
-                          'x items need immediate reorder',
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: Colors.red.shade500),
+                          count == null
+                              ? 'Checking stock levels…'
+                              : '$count item${count == 1 ? '' : 's'} need immediate reorder',
+                          style: TextStyle(
+                            color: Colors.red.shade600,
+                            fontSize: 13,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  Gap(20),
-                  Icon(Icons.arrow_forward_ios, color: Colors.red.shade700),
+                  Icon(
+                    Icons.arrow_forward_ios,
+                    color: Colors.red.shade700,
+                    size: 16,
+                  ),
                 ],
               ),
             ),

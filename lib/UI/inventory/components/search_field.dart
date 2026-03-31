@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kitchen_track/constants/constants.dart';
 
 class SearchField extends StatefulWidget {
-  const SearchField({super.key});
+  final ValueChanged<String>? onChanged;
+
+  const SearchField({super.key, this.onChanged});
 
   @override
   State<SearchField> createState() => _SearchFieldState();
@@ -14,14 +15,13 @@ class _SearchFieldState extends State<SearchField> {
   @override
   void initState() {
     super.initState();
-    _searchController.addListener(_onSearchChanged);
+    _searchController.addListener(() {
+      widget.onChanged?.call(_searchController.text);
+    });
   }
-
-  void _onSearchChanged() {}
 
   @override
   void dispose() {
-    _searchController.removeListener(_onSearchChanged);
     _searchController.dispose();
     super.dispose();
   }
@@ -32,14 +32,25 @@ class _SearchFieldState extends State<SearchField> {
       controller: _searchController,
       decoration: InputDecoration(
         hintText: "Search product",
-        helperStyle: TextStyle(color: textColor.withAlpha(55), fontSize: 15),
-        fillColor: secondaryColor,
+        fillColor: Theme.of(context).cardColor,
         filled: true,
         border: OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.black),
+          borderSide: BorderSide.none,
           borderRadius: BorderRadius.circular(12),
         ),
-        prefixIcon: Icon(Icons.search, color: textColor.withAlpha(50)),
+        prefixIcon: Icon(
+          Icons.search,
+          color: Theme.of(context).iconTheme.color?.withAlpha(100),
+        ),
+        suffixIcon: _searchController.text.isNotEmpty
+            ? IconButton(
+                icon: const Icon(Icons.clear, size: 18),
+                onPressed: () {
+                  _searchController.clear();
+                  widget.onChanged?.call('');
+                },
+              )
+            : null,
       ),
     );
   }
